@@ -1,0 +1,13 @@
+@model Movie
+@{
+    ViewData["Title"] = "Dodaj film";
+}
+
+<div class="row justify-content-center">
+    <div class="col-12 col-md-10 col-lg-7 col-xl-6">
+        <section class="panel">
+            <h1 class="page-title">Dodaj nowy film</h1>
+            <partial name="_MovieForm" model="Model" />
+        </section>
+    </div>
+</div>

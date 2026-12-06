@@ -1,0 +1,51 @@
+@model IReadOnlyList<Movie>
+@{
+    ViewData["Title"] = "Lista filmów";
+}
+
+<section class="panel panel-list">
+    <div class="panel-header d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3">
+        <h1 class="page-title">Lista filmów</h1>
+        <a class="btn btn-accent col-12 col-sm-auto" asp-action="Create">+ Dodaj film</a>
+    </div>
+
+    @if (Model.Count == 0)
+    {
+        <p class="empty-info">Baza jest pusta. Dodaj pierwszy film!</p>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table movie-table align-middle">
+                <thead>
+                    <tr>
+                        <th>Tytuł</th>
+                        <th>Długość</th>
+                        <th>Reżyser</th>
+                        <th class="text-end">Akcje</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var movie in Model)
+                    {
+                        <tr>
+                            <td data-label="Tytuł" class="movie-title">@movie.Title</td>
+                            <td data-label="Długość">@movie.DurationMinutes min</td>
+                            <td data-label="Reżyser">@movie.Director</td>
+                            <td data-label="Akcje" class="text-end actions">
+                                <a class="btn btn-sm btn-edit" asp-action="Edit" asp-route-id="@movie.Id">Edytuj</a>
+                                <form asp-action="Delete" asp-route-id="@movie.Id" method="post" class="d-inline">
+                                    <button type="submit" class="btn btn-sm btn-delete"
+                                            data-title="@movie.Title" onclick="return confirmDelete(this);">
+                                        Usuń
+                                    </button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <p class="summary">Liczba filmów: <strong>@Model.Count</strong></p>
+    }
+</section>
